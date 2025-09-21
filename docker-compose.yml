@@ -1,0 +1,29 @@
+services:
+  csharpapp:
+    container_name: backend
+    build:
+      context: ..                 
+      dockerfile: ./RoomApi/RoomApi/Dockerfile
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=ApiDB;Username=postgres;Password=rootroot
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"           
+
+  db:
+    container_name: db
+    image: postgres:16.9
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: rootroot
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ApiDB
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
